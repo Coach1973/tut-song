@@ -39,7 +39,7 @@ main{padding:40px 0 72px}
 .lyric{background:#fff;border:3px solid #24172f;border-radius:18px;box-shadow:6px 6px 0 rgba(29,16,48,.9);padding:26px 30px;margin-top:28px}
 .lyric h2{font-size:32px;margin:0 0 6px}
 .lyric .sub{color:#6c5f7a;font-size:20px;margin:0 0 14px}
-.suno{border:0;border-radius:12px;width:100%;height:140px;display:block;background:#1d1030}
+.audio{width:100%;height:54px;display:block}
 .ktv-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
 .btn{border:3px solid #24172f;border-radius:999px;background:#c9a24b;color:#24172f;padding:10px 22px;font-size:21px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn.ghost{background:#fff}
@@ -96,18 +96,14 @@ footer a{color:#e8cd86}
     <div class="lyric" id="lyric">
       <h2>〈南應人，回家了〉</h2>
       <p class="sub">南應大校友會主題曲 · 主打歌 · Suno 創作</p>
-      <iframe class="suno" id="sunoFrame" title="Suno 播放器：南應人，回家了（主打歌）" src="https://suno.com/embed/03382e9d-95aa-4f7e-ab57-2327d380bc78" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <audio id="audio" class="audio" src="song.mp3" controls preload="metadata"></audio>
+      <p class="ktv-hint">在 Suno 上聽：<a href="https://suno.com/song/03382e9d-95aa-4f7e-ab57-2327d380bc78" target="_blank" rel="noopener">Suno 上的〈南應人，回家了〉</a></p>
       <div class="ktv-controls">
-        <button class="btn" id="playBtn" type="button">▶ 跟著唱</button>
+        <button class="btn" id="playBtn" type="button">▶ 播放跟著唱</button>
         <button class="btn ghost sm" id="rewindBtn" type="button">↺ 從頭</button>
         <span class="ktv-time" id="ktvTime">0:00 / 4:39</span>
       </div>
-      <div class="ktv-controls">
-        <button class="btn ghost sm" id="earlyBtn" type="button">歌詞快 1 秒</button>
-        <button class="btn ghost sm" id="lateBtn" type="button">歌詞慢 1 秒</button>
-        <span class="ktv-hint" id="offsetLabel" style="margin:0">對齊：準時</span>
-      </div>
-      <p class="ktv-hint">用法：先按上面 Suno 播放器的播放，再按「跟著唱」，兩個同時開始，歌詞就會跟上。覺得對不上時，點任一句歌詞可以直接跳到那一句，或用「<span class="nw">快 1 秒</span>／<span class="nw">慢 1 秒</span>」微調。</p>
+      <p class="ktv-hint">按播放，歌詞就跟著音樂走；暫停、快轉、點任一句歌詞，都會自動對上，不用再按兩次。</p>
       <div class="ktv-box" id="ktvBox" aria-live="off"></div>
       <div class="copy-row"><button class="btn ghost" id="copyLyric" type="button">複製歌詞</button></div>
     </div>
@@ -127,25 +123,25 @@ footer a{color:#e8cd86}
 <script>
 (function(){
 'use strict';
-var LINES=[["Na Na Na Na Na……", 7.03, 10.51, 1], ["Na Na Na Na Na……", 10.51, 14.0, 0], ["南應人，回家了……", 14.0, 17.49, 0], ["好久不見，你還記得嗎？", 17.49, 20.97, 0], ["那年青春的模樣", 20.97, 24.46, 0], ["走過熟悉的走廊", 24.46, 27.95, 0], ["我們曾在這裡，追逐夢想", 27.95, 31.44, 0], ["還記得那年鳳凰花開", 31.44, 34.92, 1], ["背著夢想走進校園來", 34.92, 38.41, 0], ["教室裡的笑聲依然在", 38.41, 41.9, 0], ["青春的故事從未離開", 41.9, 45.38, 0], ["多少汗水，多少淚光", 45.38, 48.87, 0], ["多少夢想，在這裡啟航", 48.87, 52.36, 0], ["從台南家專走到今天", 52.36, 55.85, 0], ["那一段青春，永遠不散場", 55.85, 59.33, 0], ["也許你已走過千山萬水", 59.33, 62.82, 1], ["也許生活讓我們各自忙碌", 62.82, 66.31, 0], ["但有一個地方始終不曾改變", 66.31, 69.79, 0], ["那就是我們共同的起點", 69.79, 73.28, 0], ["南應人，回家了！", 73.28, 76.77, 1], ["不管你走到哪裡去", 76.77, 80.26, 0], ["南應人，回家了！", 80.26, 83.74, 0], ["這裡永遠屬於你", 83.74, 87.23, 0], ["把青春唱成一首歌", 87.23, 90.72, 0], ["把回憶寫成一首詩", 90.72, 94.21, 0], ["南應大，南應大", 94.21, 97.69, 0], ["你一直在我心裡", 97.69, 101.18, 0], ["Na Na Na Na Na……", 101.18, 104.67, 0], ["南應人，回家了！", 104.67, 108.15, 0], ["有人在台灣努力打拚", 108.15, 111.64, 1], ["有人在世界追逐光明", 111.64, 115.13, 0], ["不管歲月如何地變遷", 115.13, 118.62, 0], ["我們的名字始終相連", 118.62, 122.1, 0], ["學長學姊，學弟學妹", 122.1, 125.59, 0], ["一代一代接力向前", 125.59, 129.08, 0], ["鳳凰花開，又是一年", 129.08, 132.56, 0], ["青春的夢想依然鮮豔", 132.56, 136.05, 0], ["不論你現在身在何方", 136.05, 139.54, 1], ["不論人生有多少風浪", 139.54, 143.03, 0], ["別忘了曾經出發的地方", 143.03, 146.51, 0], ["那裡有我們最初的夢想", 146.51, 150.0, 0], ["南應人，回家了！", 150.0, 153.25, 1], ["不管你走到哪裡去", 153.25, 156.5, 0], ["南應人，回家了！", 156.5, 159.75, 0], ["這裡永遠屬於你", 159.75, 163.0, 0], ["把青春唱成一首歌", 163.0, 166.25, 0], ["把回憶寫成一首詩", 166.25, 169.5, 0], ["南應大，南應大", 169.5, 172.75, 0], ["你一直在我心裡", 172.75, 176.0, 0], ["學校還在，夢想還在", 176.0, 179.75, 1], ["熟悉的校園依然等待", 179.75, 183.5, 0], ["當年的我們已經長大", 183.5, 187.25, 0], ["換我們把愛傳承下來", 187.25, 191.0, 0], ["從家專到南應大", 191.0, 194.75, 0], ["多少歲月寫成佳話", 194.75, 198.5, 0], ["不管走過多少風雨年華", 198.5, 202.25, 0], ["這裡永遠是我們的家", 202.25, 206.0, 0], ["南應人，回家了！", 206.0, 210.3, 1], ["讓我們再一次相聚", 210.3, 214.61, 0], ["南應人，回家了！", 214.61, 218.91, 0], ["讓思念化成了勇氣", 218.91, 223.21, 0], ["把青春唱成一首歌", 223.21, 227.52, 0], ["把夢想傳給下一代", 227.52, 231.82, 0], ["南應大，南應大", 231.82, 236.12, 0], ["這份情永遠不會更改", 236.12, 240.43, 0], ["南應人，回家了！", 240.43, 244.73, 0], ["不管你走到哪裡去", 244.73, 249.04, 0], ["南應人，回家了！", 249.04, 253.34, 0], ["這裡永遠屬於你", 253.34, 257.64, 0], ["學校一直在這裡", 257.64, 261.95, 1], ["你一直在我心裡", 261.95, 266.25, 0], ["南應人永遠在一起", 266.25, 270.55, 0], ["Na Na Na Na Na……", 270.55, 274.86, 0], ["南應人，回家了……", 274.86, 279.16, 0]];
-var DUR=279.16;
+var LINES=[["Na Na Na Na Na……", 7.03, 10.51, 1], ["Na Na Na Na Na……", 10.51, 13.58, 0], ["南應人，回家了……", 13.58, 17.18, 0], ["好久不見，你還記得嗎？", 17.18, 20.42, 0], ["那年青春的模樣", 20.42, 23.32, 0], ["走過熟悉的走廊", 23.32, 24.9, 0], ["我們曾在這裡，追逐夢想", 24.9, 28.4, 0], ["還記得那年鳳凰花開", 28.4, 32.4, 1], ["背著夢想走進校園來", 32.4, 35.64, 0], ["教室裡的笑聲依然在", 35.64, 38.68, 0], ["青春的故事從未離開", 38.68, 41.64, 0], ["多少汗水，多少淚光", 41.64, 45.34, 0], ["多少夢想，在這裡啟航", 45.34, 48.46, 0], ["從台南家專走到今天", 48.46, 52.56, 0], ["那一段青春，永遠不散場", 52.56, 55.82, 0], ["也許你已走過千山萬水", 55.82, 59.82, 1], ["也許生活讓我們各自忙碌", 59.82, 63.32, 0], ["但有一個地方始終不曾改變", 63.32, 66.74, 0], ["那就是我們共同的起點", 66.74, 71.56, 0], ["南應人，回家了！", 71.56, 74.98, 1], ["不管你走到哪裡去", 74.98, 78.82, 0], ["南應人，回家了！", 78.82, 82.66, 0], ["這裡永遠屬於你", 82.66, 85.24, 0], ["把青春唱成一首歌", 85.24, 88.66, 0], ["把回憶寫成一首詩", 88.66, 92.6, 0], ["南應大，南應大", 92.6, 96.66, 0], ["你一直在我心裡", 96.66, 99.52, 0], ["Na Na Na Na Na……", 99.52, 102.34, 0], ["南應人，回家了！", 102.34, 106.66, 0], ["有人在台灣努力打拚", 106.66, 109.54, 1], ["有人在世界追逐光明", 109.54, 113.66, 0], ["不管歲月如何地變遷", 113.66, 116.74, 0], ["我們的名字始終相連", 116.74, 119.46, 0], ["學長學姊，學弟學妹", 119.46, 123.14, 0], ["一代一代接力向前", 123.14, 126.68, 0], ["鳳凰花開，又是一年", 126.68, 130.54, 0], ["青春的夢想依然鮮豔", 130.54, 133.2, 0], ["不論你現在身在何方", 133.2, 137.16, 0], ["不論人生有多少風浪", 137.16, 140.26, 1], ["別忘了曾經出發的地方", 140.26, 144.1, 0], ["那裡有我們最初的夢想", 144.1, 148.84, 0], ["南應人，回家了！", 148.84, 152.26, 0], ["不管你走到哪裡去", 152.26, 156.16, 0], ["南應人，回家了！", 156.16, 159.98, 1], ["這裡永遠屬於你", 159.98, 162.46, 0], ["把青春唱成一首歌", 162.46, 165.86, 0], ["把回憶寫成一首詩", 165.86, 169.78, 0], ["南應大，南應大", 169.78, 173.86, 0], ["你一直在我心裡", 173.86, 176.86, 0], ["學校還在，夢想還在", 176.86, 179.76, 0], ["熟悉的校園依然等待", 179.76, 183.5, 0], ["當年的我們已經長大", 183.5, 187.06, 1], ["換我們把愛傳承下來", 187.06, 190.86, 0], ["從家專到南應大", 190.86, 194.16, 0], ["多少歲月寫成佳話", 194.16, 196.84, 0], ["不管走過多少風雨年華", 196.84, 200.9, 0], ["這裡永遠是我們的家", 200.9, 205.2, 0], ["南應人，回家了！", 205.2, 208.72, 0], ["讓我們再一次相聚", 208.72, 211.8, 0], ["南應人，回家了！", 211.8, 215.7, 1], ["讓思念化成了勇氣", 215.7, 218.66, 0], ["把青春唱成一首歌", 218.66, 222.04, 0], ["把夢想傳給下一代", 222.04, 225.98, 0], ["南應大，南應大", 225.98, 229.18, 0], ["這份情永遠不會更改", 229.18, 233.04, 0], ["南應人，回家了！", 233.04, 235.86, 0], ["不管你走到哪裡去", 235.86, 239.0, 0], ["南應人，回家了！", 239.0, 242.78, 0], ["這裡永遠屬於你", 242.78, 247.04, 0], ["學校一直在這裡", 247.04, 249.74, 0], ["你一直在我心裡", 249.74, 253.52, 0], ["南應人永遠在一起", 253.52, 262.56, 1], ["Na Na Na Na Na……", 262.56, 269.8, 0], ["南應人，回家了……", 269.8, 278.85, 0]];
+var DUR=278.85;
 var LYRIC_TEXT="Na Na Na Na Na……\nNa Na Na Na Na……\n南應人，回家了……\n好久不見，你還記得嗎？\n那年青春的模樣\n走過熟悉的走廊\n我們曾在這裡，追逐夢想\n還記得那年鳳凰花開\n背著夢想走進校園來\n教室裡的笑聲依然在\n青春的故事從未離開\n多少汗水，多少淚光\n多少夢想，在這裡啟航\n從台南家專走到今天\n那一段青春，永遠不散場\n也許你已走過千山萬水\n也許生活讓我們各自忙碌\n但有一個地方始終不曾改變\n那就是我們共同的起點\n南應人，回家了！\n不管你走到哪裡去\n南應人，回家了！\n這裡永遠屬於你\n把青春唱成一首歌\n把回憶寫成一首詩\n南應大，南應大\n你一直在我心裡\nNa Na Na Na Na……\n南應人，回家了！\n有人在台灣努力打拚\n有人在世界追逐光明\n不管歲月如何地變遷\n我們的名字始終相連\n學長學姊，學弟學妹\n一代一代接力向前\n鳳凰花開，又是一年\n青春的夢想依然鮮豔\n不論你現在身在何方\n不論人生有多少風浪\n別忘了曾經出發的地方\n那裡有我們最初的夢想\n南應人，回家了！\n不管你走到哪裡去\n南應人，回家了！\n這裡永遠屬於你\n把青春唱成一首歌\n把回憶寫成一首詩\n南應大，南應大\n你一直在我心裡\n學校還在，夢想還在\n熟悉的校園依然等待\n當年的我們已經長大\n換我們把愛傳承下來\n從家專到南應大\n多少歲月寫成佳話\n不管走過多少風雨年華\n這裡永遠是我們的家\n南應人，回家了！\n讓我們再一次相聚\n南應人，回家了！\n讓思念化成了勇氣\n把青春唱成一首歌\n把夢想傳給下一代\n南應大，南應大\n這份情永遠不會更改\n南應人，回家了！\n不管你走到哪裡去\n南應人，回家了！\n這裡永遠屬於你\n學校一直在這裡\n你一直在我心裡\n南應人永遠在一起\nNa Na Na Na Na……\n南應人，回家了……";
-var offset=0, playing=false, baseT=0, startPerf=0, raf=0, cur=-1;
-var box=document.getElementById('ktvBox'), playBtn=document.getElementById('playBtn'), timeEl=document.getElementById('ktvTime'), offsetEl=document.getElementById('offsetLabel');
+var audio=document.getElementById('audio'), cur=-1, raf=0;
+var box=document.getElementById('ktvBox'), playBtn=document.getElementById('playBtn'), timeEl=document.getElementById('ktvTime');
 var els=LINES.map(function(l){var d=document.createElement('span');d.className='kl'+(l[3]?' gap':'');d.textContent=l[0];box.appendChild(d);return d;});
 function fmt(t){t=Math.max(0,t);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
-function now(){return playing?(performance.now()-startPerf)/1000+baseT:baseT;}
 function glide(to){var from=box.scrollTop,t0=performance.now(),D=450;function step(n){var k=Math.min(1,(n-t0)/D);box.scrollTop=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-function render(){var t=now()+offset,act=-1,i;for(i=0;i<LINES.length;i++){if(t>=LINES[i][1])act=i;else break;}for(i=0;i<LINES.length;i++){var p=0;if(i<act)p=100;else if(i===act){var l=LINES[i];p=Math.max(0,Math.min(100,(t-l[1])/(l[2]-l[1])*100));}els[i].style.setProperty('--p',p.toFixed(1)+'%');}if(act!==cur){if(cur>=0)els[cur].classList.remove('on');cur=act;if(act>=0){els[act].classList.add('on');glide(els[act].offsetTop-box.clientHeight/2+els[act].offsetHeight/2);}else glide(0);}timeEl.textContent=fmt(t)+' / 4:39';}
-function loop(){render();if(playing){if(now()>=DUR){pause();baseT=0;render();return;}raf=requestAnimationFrame(loop);}}
-function play(){if(!playing){playing=true;startPerf=performance.now();playBtn.textContent='❚❚ 暫停';loop();}}
-function pause(){playing=false;cancelAnimationFrame(raf);baseT=now();playBtn.textContent='▶ 跟著唱';render();}
-playBtn.addEventListener('click',function(){playing?pause():play();});
-document.getElementById('rewindBtn').addEventListener('click',function(){baseT=0;if(playing)startPerf=performance.now();render();});
-function setOffset(v){offset=v;offsetEl.textContent=v===0?'對齊：準時':(v>0?'對齊：歌詞快 '+v+' 秒':'對齊：歌詞慢 '+(-v)+' 秒');render();}
-document.getElementById('earlyBtn').addEventListener('click',function(){setOffset(offset+1);});
-document.getElementById('lateBtn').addEventListener('click',function(){setOffset(offset-1);});
-els.forEach(function(el,i){el.addEventListener('click',function(){baseT=LINES[i][1];if(playing)startPerf=performance.now();render();});});
+function render(){var t=audio.currentTime||0,act=-1,i;for(i=0;i<LINES.length;i++){if(t>=LINES[i][1])act=i;else break;}for(i=0;i<LINES.length;i++){var p=0;if(i<act)p=100;else if(i===act){var l=LINES[i];p=Math.max(0,Math.min(100,(t-l[1])/(l[2]-l[1])*100));}els[i].style.setProperty('--p',p.toFixed(1)+'%');}if(act!==cur){if(cur>=0)els[cur].classList.remove('on');cur=act;if(act>=0){els[act].classList.add('on');glide(els[act].offsetTop-box.clientHeight/2+els[act].offsetHeight/2);}else glide(0);}timeEl.textContent=fmt(t)+' / 4:39';}
+function loop(){render();if(!audio.paused&&!audio.ended)raf=requestAnimationFrame(loop);}
+function syncBtn(){playBtn.textContent=audio.paused?'▶ 播放跟著唱':'❚❚ 暫停';}
+audio.addEventListener('play',function(){syncBtn();loop();});
+audio.addEventListener('pause',function(){syncBtn();cancelAnimationFrame(raf);render();});
+audio.addEventListener('ended',function(){syncBtn();cancelAnimationFrame(raf);render();});
+audio.addEventListener('seeked',render);
+audio.addEventListener('loadedmetadata',render);
+playBtn.addEventListener('click',function(){if(audio.paused){audio.play();}else{audio.pause();}});
+document.getElementById('rewindBtn').addEventListener('click',function(){audio.currentTime=0;render();});
+els.forEach(function(el,i){el.addEventListener('click',function(){audio.currentTime=LINES[i][1]+0.01;audio.play();render();});});
 document.getElementById('copyLyric').addEventListener('click',function(){var t=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LYRIC_TEXT).then(function(){t.textContent='已複製';setTimeout(function(){t.textContent='複製歌詞';},1600);});}else{t.textContent='請手動選取歌詞複製';setTimeout(function(){t.textContent='複製歌詞';},2000);}});
 render();
 /* ---- 大螢幕輪播：5 張，12 秒一張，滑鼠移上去暫停 ---- */
